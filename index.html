@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Italien → Français | Sid KHALIFA</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap');
+:root{--green:#2d6a4f;--green-light:#52b788;--red:#c1121f;--gold:#c9a227;--bg:#fdf6ec;--card:#fff;--text:#1a1a2e;--muted:#6b7280;--border:#e5e7eb;--shadow:0 4px 24px rgba(0,0,0,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+header{background:linear-gradient(135deg,#006233 0%,#2d6a4f 40%,#ce2b37 100%);color:#fff;text-align:center;padding:40px 24px 30px;position:relative;overflow:hidden}
+header::before{content:'🇮🇹';position:absolute;font-size:110px;opacity:.07;top:-15px;left:-15px}
+header::after{content:'🇫🇷';position:absolute;font-size:110px;opacity:.07;bottom:-15px;right:-15px}
+header h1{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,4vw,2.4rem);margin-bottom:6px}
+header .sub{font-size:.9rem;opacity:.85;margin-bottom:4px}
+header .author{font-size:.8rem;opacity:.7;font-style:italic}
+.flags{font-size:1.8rem;margin-bottom:10px}
+.pbwrap{max-width:680px;margin:20px auto 0;background:rgba(255,255,255,.25);border-radius:99px;height:9px;overflow:hidden}
+.pbfill{height:100%;background:#fff;border-radius:99px;transition:width .5s}
+.plabel{max-width:680px;margin:6px auto 0;display:flex;justify-content:space-between;font-size:.75rem;opacity:.8}
+.spanel{display:flex;justify-content:center;gap:16px;padding:18px 16px 0;flex-wrap:wrap}
+.sbadge{background:#fff;border-radius:12px;padding:12px 24px;text-align:center;box-shadow:var(--shadow);min-width:100px}
+.sbadge .num{font-size:1.8rem;font-weight:700;line-height:1}
+.sbadge .lbl{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:3px}
+.sbadge.c .num{color:var(--green)}.sbadge.w .num{color:var(--red)}.sbadge.r .num{color:var(--gold)}
+main{max-width:720px;margin:24px auto 50px;padding:0 14px}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:32px 36px;border:1px solid var(--border)}
+.pnum{font-size:.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.iphrase{font-family:'Playfair Display',serif;font-size:clamp(1.25rem,3vw,1.8rem);margin-bottom:6px;line-height:1.4}
+.ctag{display:inline-block;background:#f3f4f6;color:var(--muted);font-size:.7rem;font-weight:500;border-radius:99px;padding:3px 12px;margin-bottom:20px;text-transform:uppercase;letter-spacing:.5px}
+.irow{display:flex;gap:10px;align-items:stretch}
+input[type=text]{flex:1;border:2px solid var(--border);border-radius:12px;padding:13px 16px;font-size:1rem;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s,box-shadow .2s;background:#fafafa}
+input[type=text]:focus{border-color:var(--green-light);box-shadow:0 0 0 3px rgba(82,183,136,.15);background:#fff}
+input.ci{border-color:var(--green);background:#f0faf4}input.wi{border-color:var(--red);background:#fff5f5}
+.vbtn{background:var(--green);color:#fff;border:none;border-radius:12px;padding:13px 22px;font-size:.92rem;font-weight:600;cursor:pointer;transition:background .2s,transform .1s;white-space:nowrap}
+.vbtn:hover{background:#215c41;transform:translateY(-1px)}.vbtn:active{transform:translateY(0)}.vbtn:disabled{background:#aaa;cursor:default;transform:none}
+.feedback{margin-top:16px;border-radius:12px;padding:13px 16px;font-size:.9rem;display:none;line-height:1.5}
+.feedback.c{background:#e8f5ee;color:#1a5c35;border:1px solid #a7dbb9;display:block}
+.feedback.w{background:#fff0f0;color:#7f1d1d;border:1px solid #fca5a5;display:block}
+.feedback .ar{font-weight:700;font-size:.98rem;display:block;margin-top:4px}
+.htext{margin-top:10px;font-size:.83rem;color:#92400e;background:#fef9ee;padding:9px 13px;border-radius:10px;border:1px solid #fde68a;display:none}
+.navrow{display:flex;justify-content:space-between;align-items:center;margin-top:20px;flex-wrap:wrap;gap:10px}
+.nbtn{background:transparent;border:2px solid var(--border);border-radius:10px;padding:9px 20px;font-size:.86rem;font-weight:600;cursor:pointer;color:var(--text);transition:all .2s}
+.nbtn:hover{border-color:var(--green-light);color:var(--green)}.nbtn:disabled{opacity:.35;cursor:default}
+.hbtn{background:transparent;border:2px solid #fde68a;color:#92400e;border-radius:10px;padding:9px 16px;font-size:.83rem;font-weight:600;cursor:pointer;transition:all .2s}
+.hbtn:hover{background:#fef3c7}.hbtn:disabled{opacity:.35;cursor:default}
+#fs{display:none;text-align:center;padding:46px 28px}
+#fs .tr{font-size:4.5rem;margin-bottom:14px}
+#fs h2{font-family:'Playfair Display',serif;font-size:1.9rem;margin-bottom:8px}
+#fs .fsc{font-size:3.2rem;font-weight:700;color:var(--green);margin:6px 0}
+#fs p{color:var(--muted);font-size:.92rem;margin-bottom:24px}
+.rbtn{background:var(--green);color:#fff;border:none;border-radius:12px;padding:14px 36px;font-size:.98rem;font-weight:700;cursor:pointer;transition:background .2s}
+.rbtn:hover{background:#215c41}
+footer{text-align:center;padding:16px;font-size:.75rem;color:var(--muted)}
+@media(max-width:480px){.card{padding:22px 16px}.irow{flex-direction:column}.vbtn{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="flags">🇮🇹 → 🇫🇷</div>
+  <h1>Italien → Français</h1>
+  <p class="sub">Traduisez 25 phrases du langage courant</p>
+  <p class="author">Exercice de <strong>Sid KHALIFA</strong></p>
+  <div class="pbwrap"><div class="pbfill" id="pbf" style="width:0%"></div></div>
+  <div class="plabel"><span id="ptxt">Question 1 / 25</span><span id="ppct">0 %</span></div>
+</header>
+
+<div class="spanel">
+  <div class="sbadge c"><div class="num" id="sc">0</div><div class="lbl">✅ Corrects</div></div>
+  <div class="sbadge w"><div class="num" id="sw">0</div><div class="lbl">❌ Erreurs</div></div>
+  <div class="sbadge r"><div class="num" id="sr">25</div><div class="lbl">⏳ Restants</div></div>
+</div>
+
+<main>
+  <div class="card" id="ec">
+    <div class="pnum" id="pn"></div>
+    <div class="iphrase" id="ip"></div>
+    <span class="ctag" id="ct"></span>
+    <div class="irow">
+      <input type="text" id="ua" placeholder="Votre traduction en français…" autocomplete="off"/>
+      <button class="vbtn" id="vb" onclick="validate()">Valider ✓</button>
+    </div>
+    <div class="feedback" id="fb"></div>
+    <div class="htext" id="ht"></div>
+    <div class="navrow">
+      <button class="nbtn" id="pb" onclick="go(-1)" disabled>← Précédent</button>
+      <button class="hbtn" id="hb" onclick="showHint()">💡 Indice</button>
+      <button class="nbtn" id="nb" onclick="go(1)">Suivant →</button>
+    </div>
+  </div>
+
+  <div class="card" id="fs">
+    <div class="tr" id="tr">🏆</div>
+    <h2>Exercice terminé !</h2>
+    <div class="fsc" id="fsc"></div>
+    <p id="fm"></p>
+    <button class="rbtn" onclick="restart()">🔄 Recommencer</button>
+  </div>
+</main>
+
+<footer>Exercice de Sid KHALIFA — Apprentissage de l'italien usuel</footer>
+
+<script>
+const P=[
+  {it:"Buongiorno!",fr:["bonjour"],h:"Salutation du matin",c:"Salutations"},
+  {it:"Buonasera!",fr:["bonsoir"],h:"Salutation du soir",c:"Salutations"},
+  {it:"Come stai?",fr:["comment vas-tu","comment tu vas","comment allez-vous"],h:"On demande des nouvelles",c:"Conversation"},
+  {it:"Sto bene, grazie!",fr:["je vais bien merci","ca va bien merci","je vais bien"],h:"Réponse positive à 'comment vas-tu'",c:"Conversation"},
+  {it:"Per favore.",fr:["s'il vous plait","s'il te plait","svp"],h:"Formule de politesse pour demander",c:"Politesse"},
+  {it:"Grazie mille!",fr:["merci beaucoup","mille mercis","merci infiniment"],h:"Remerciement amplifié",c:"Politesse"},
+  {it:"Prego!",fr:["de rien","je vous en prie","il n'y a pas de quoi"],h:"Réponse à un remerciement",c:"Politesse"},
+  {it:"Mi dispiace.",fr:["je suis desole","je suis desolee","pardon","excusez-moi"],h:"Expression du regret ou des excuses",c:"Politesse"},
+  {it:"Non capisco.",fr:["je ne comprends pas","je ne comprends rien"],h:"Vous n'avez pas saisi ce qui a été dit",c:"Compréhension"},
+  {it:"Puoi ripetere, per favore?",fr:["peux-tu repeter","pouvez-vous repeter","tu peux repeter s'il te plait"],h:"Demander de redire quelque chose",c:"Compréhension"},
+  {it:"Dov'è il bagno?",fr:["ou sont les toilettes","ou est la salle de bain","ou sont les wc"],h:"Lieu très pratique à trouver !",c:"Pratique"},
+  {it:"Quanto costa?",fr:["combien ca coute","quel est le prix","c'est combien"],h:"Question pour connaître le prix",c:"Commerce"},
+  {it:"Vorrei un caffè, per favore.",fr:["je voudrais un cafe s'il vous plait","un cafe s'il vous plait","je voudrais un cafe"],h:"Commande classique dans un bar",c:"Restaurant / Bar"},
+  {it:"Il conto, per favore.",fr:["l'addition s'il vous plait","la note s'il vous plait","l'addition"],h:"En fin de repas au restaurant",c:"Restaurant / Bar"},
+  {it:"Dove posso trovare un taxi?",fr:["ou puis-je trouver un taxi","ou est-ce que je peux trouver un taxi","ou trouver un taxi"],h:"Se déplacer en ville",c:"Transport"},
+  {it:"A che ora parte il treno?",fr:["a quelle heure part le train","le train part a quelle heure"],h:"Question dans une gare",c:"Transport"},
+  {it:"Ho fame.",fr:["j'ai faim"],h:"Besoin physique lié à la nourriture",c:"Quotidien"},
+  {it:"Ho sete.",fr:["j'ai soif"],h:"Besoin physique lié à la boisson",c:"Quotidien"},
+  {it:"Fa caldo oggi!",fr:["il fait chaud aujourd'hui","quelle chaleur aujourd'hui","il fait chaud"],h:"Commentaire sur la météo estivale",c:"Météo"},
+  {it:"Che tempo fa domani?",fr:["quel temps fait-il demain","quel temps fera-t-il demain","quel temps va-t-il faire demain"],h:"Prévisions météo du lendemain",c:"Météo"},
+  {it:"Mi chiamo Marco.",fr:["je m'appelle marco","mon nom est marco"],h:"Se présenter — remplacez Marco par votre prénom",c:"Présentation"},
+  {it:"Quanti anni hai?",fr:["quel age as-tu","tu as quel age","quel est ton age"],h:"Demander l'âge de quelqu'un",c:"Présentation"},
+  {it:"Sono stanco.",fr:["je suis fatigue","je suis fatiguee"],h:"Manque d'énergie",c:"Quotidien"},
+  {it:"Posso aiutarti?",fr:["puis-je t'aider","est-ce que je peux t'aider","je peux t'aider","puis-je vous aider"],h:"Proposer son aide à quelqu'un",c:"Conversation"},
+  {it:"Buona fortuna!",fr:["bonne chance","bonne fortune"],h:"Souhait d'encouragement",c:"Expressions"},
+];
+
+let cur=0,ans=new Array(P.length).fill(null),hu=new Array(P.length).fill(false),sc=0,sw=0;
+const q=id=>document.getElementById(id);
+
+function norm(s){
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,'').trim().replace(/\s+/g,' ');
+}
+
+function render(){
+  const p=P[cur];
+  q('pn').textContent=`Phrase ${cur+1} sur ${P.length}`;
+  q('ip').textContent=p.it;
+  q('ct').textContent=p.c;
+  q('fb').className='feedback';q('fb').innerHTML='';
+  q('ht').style.display='none';
+  q('ua').className='';
+  const done=ans.filter(a=>a!==null).length;
+  const pct=Math.round(done/P.length*100);
+  q('pbf').style.width=pct+'%';
+  q('ptxt').textContent=`Question ${cur+1} / ${P.length}`;
+  q('ppct').textContent=pct+' %';
+  q('pb').disabled=cur===0;
+  q('nb').disabled=cur===P.length-1;
+  q('sc').textContent=sc;q('sw').textContent=sw;
+  q('sr').textContent=P.length-ans.filter(a=>a!==null).length;
+  if(ans[cur]){
+    const ok=ans[cur]==='correct';
+    q('ua').value=q('ua').dataset['v'+cur]||'';
+    showFb(ok,p);
+    q('ua').className=ok?'ci':'wi';
+    q('ua').disabled=true;q('vb').disabled=true;q('hb').disabled=true;
+    if(hu[cur]){q('ht').textContent='💡 '+p.h;q('ht').style.display='block';}
+  } else {
+    q('ua').value='';q('ua').disabled=false;q('vb').disabled=false;q('hb').disabled=false;
+    q('ua').focus();
+  }
+}
+
+function validate(){
+  if(ans[cur])return;
+  const p=P[cur],v=q('ua').value.trim();
+  if(!v){q('ua').focus();return;}
+  const ok=p.fr.some(a=>norm(a)===norm(v));
+  q('ua').dataset['v'+cur]=v;
+  ans[cur]=ok?'correct':'wrong';
+  if(ok)sc++;else sw++;
+  q('ua').className=ok?'ci':'wi';
+  q('ua').disabled=true;q('vb').disabled=true;q('hb').disabled=true;
+  showFb(ok,p);updSc();
+  if(ans.filter(a=>a!==null).length===P.length){setTimeout(showFinal,1200);}
+  else setTimeout(()=>{if(cur<P.length-1)go(1);},1800);
+}
+
+function showFb(ok,p){
+  const el=q('fb');
+  el.className='feedback '+(ok?'c':'w');
+  el.innerHTML=ok
+    ?`✅ <strong>Bravo !</strong> C'est la bonne réponse !<span class="ar">« ${p.fr[0]} »</span>`
+    :`❌ <strong>Pas tout à fait.</strong> La bonne réponse était :<span class="ar">« ${p.fr[0]} »</span>`;
+}
+
+function showHint(){
+  const p=P[cur];hu[cur]=true;
+  q('ht').textContent='💡 Indice : '+p.h;
+  q('ht').style.display='block';
+  q('hb').disabled=true;
+}
+
+function go(d){cur+=d;render();}
+
+function updSc(){
+  q('sc').textContent=sc;q('sw').textContent=sw;
+  q('sr').textContent=P.length-ans.filter(a=>a!==null).length;
+  const pct=Math.round(ans.filter(a=>a!==null).length/P.length*100);
+  q('pbf').style.width=pct+'%';q('ppct').textContent=pct+' %';
+}
+
+function showFinal(){
+  q('ec').style.display='none';q('fs').style.display='block';
+  const pct=Math.round(sc/P.length*100);
+  q('fsc').textContent=`${sc} / ${P.length}`;
+  let t='🎉',m='';
+  if(pct===100){t='🏆';m='Score parfait ! Vous maîtrisez l\'italien courant — Félicitations !';}
+  else if(pct>=80){t='🥇';m='Excellent résultat ! Vous avez un très bon niveau.';}
+  else if(pct>=60){t='🥈';m='Bon travail ! Continuez à vous entraîner.';}
+  else if(pct>=40){t='🥉';m='Pas mal pour commencer. La pratique fait le maître !';}
+  else{t='📚';m='Continuez vos efforts — l\'italien n\'a pas de secrets pour les persévérants !';}
+  q('tr').textContent=t;q('fm').textContent=m;
+}
+
+function restart(){
+  cur=0;ans=new Array(P.length).fill(null);hu=new Array(P.length).fill(false);sc=0;sw=0;
+  q('fs').style.display='none';q('ec').style.display='block';render();
+}
+
+q('ua').addEventListener('keydown',e=>{if(e.key==='Enter')validate();});
+render();
+</script>
+</body>
+</html>
